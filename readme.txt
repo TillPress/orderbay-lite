@@ -16,7 +16,7 @@ Free WooCommerce PDF invoices, sequential numbering, credit notes, packing slips
 OrderBay Lite adds the invoicing tools a WooCommerce store legally needs — free forever, no license key, no account, no phone-home.
 
 * PDF invoice for every order, made on your own server: a Download PDF button on the order screen, the orders list, and the customer's My Account, plus a printable view (browser Print → Save as PDF)
-* PDF invoice attached to WooCommerce emails: Completed order and Customer invoice by default; Processing order, Refunded order (credit note PDF), and the admin New order email can be ticked too
+* PDF invoice attached to WooCommerce emails: On-hold order, Completed order and Customer invoice by default on new installations; Processing order, Refunded order (credit note PDF), and the admin New order email can be ticked too
 * Sequential, race-free invoice numbers with configurable prefix, format tokens ({PREFIX} {YYYY} {MM} {SEQ:5} …), and yearly/monthly counter reset
 * Credit note numbers and a printable credit note for refunded orders
 * Packing slips: a price-free print view with items, SKUs, quantities, variation details, ship-to address, and customer note
@@ -56,7 +56,7 @@ OrderBay Lite has no license check, no telemetry, no account, and makes no outbo
 2. Activate through the Plugins menu (WooCommerce must be active)
 3. Open **WooCommerce → OrderBay Lite** and enter your business name/address, VAT / Tax ID, logo URL, and invoice number format
 4. Print an invoice or packing slip, or download the invoice PDF, from any order screen (Invoice / Packing slip / Download PDF buttons) or the orders list
-5. Choose which WooCommerce emails carry the invoice PDF under **PDF invoices in emails** (Completed order and Customer invoice are ticked by default)
+5. Choose which WooCommerce emails carry the invoice PDF under **PDF invoices in emails** (On-hold order, Completed order and Customer invoice are ticked by default on new installations)
 
 == Frequently Asked Questions ==
 
@@ -76,7 +76,7 @@ Factur-X / ZUGFeRD PDF (EN 16931 profile, or the XRechnung profile), XRechnung 3
 Yes. OrderBay Lite bundles the Dompdf PDF engine, so the Download PDF buttons and email attachments work on any host with the PHP mbstring and dom extensions (standard on almost every host). Nothing else needs installing, and the PDF is made on your own server; nothing is sent to an outside service. The browser Print → Save as PDF view is still there.
 
 = Which emails get the invoice PDF? =
-By default the customer's Completed order and Customer invoice / Order details emails. Under **WooCommerce → OrderBay Lite → PDF invoices in emails** you can turn attachments off, or also tick Processing order, Refunded order, and the admin New order email. Admin emails never get a PDF unless you tick one. The Refunded order email carries the credit note PDF, and only when the order already has a credit note number (Lite never issues one just because an email is sent). If a PDF cannot be made, the email still goes out without it and the reason is logged under WooCommerce → Status → Logs (source: orderbay-lite).
+On new installations, the customer's On-hold order, Completed order and Customer invoice / Order details emails are selected by default. Under **WooCommerce → OrderBay Lite → PDF invoices in emails** you can turn attachments off, or also tick Processing order, Refunded order, and the admin New order email. Admin emails never get a PDF unless you tick one. The Refunded order email carries the credit note PDF, and only when the order already has a credit note number (Lite never issues one just because an email is sent). If a PDF cannot be made, the email still goes out without it and the reason is logged under WooCommerce → Status → Logs (source: orderbay-lite).
 
 = Where are the email PDFs stored? =
 Only briefly, in wp-content/uploads/orderbay-lite-tmp/ (blocked from web access, random folder names). Each file is deleted as soon as the email is sent or fails, and an hourly clean-up removes anything older than an hour.
