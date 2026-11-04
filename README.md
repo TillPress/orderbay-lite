@@ -1,32 +1,32 @@
 # OrderBay Lite
 
-**Free WooCommerce invoices**: printable invoices, sequential numbers, credit notes, customer My Account download, and UBL 2.1 / Factur-X CII e-invoice XML.
+**Free WooCommerce invoices and packing slips**: server-generated PDFs, sequential numbers, credit notes, customer My Account downloads, and Factur-X / ZUGFeRD, XRechnung, UBL and CII e-invoices.
 
-No license key, no account, no phone-home. Free forever.
+No license key, no account, no license checks or telemetry. Free forever. Tillpress is contacted only when you choose to send a support ticket; see the support details below.
 
-- Printable invoice for every order (browser Print → Save as PDF)
+- PDF invoice for every order, generated on your own server, plus a browser Print → Save as PDF view
 - Sequential, race-free invoice numbers (prefix, `{YYYY} {MM} {SEQ:5}`, yearly/monthly reset)
 - Credit notes for refunded orders
-- Customer invoice button on My Account → Orders
-- UBL 2.1 (Peppol BIS Billing 3.0) and UN/CEFACT CII XML export
-- Optional PDF download only if Dompdf/TCPDF is already on the host (not bundled)
+- Single-order packing slips with items, SKUs, quantities and shipping details
+- Customer invoice and PDF buttons on My Account → Orders
+- Factur-X / ZUGFeRD PDF, XRechnung XML, UBL 2.1 (Peppol BIS Billing 3.0) and UN/CEFACT CII export
+- Bundled Dompdf engine for PDF downloads and configurable WooCommerce email attachments
 
-Paid [OrderBay](https://tillpress.com/orderbay/) adds packing slips, delivery notes, labels, proforma, bulk print, barcodes/QR, branding, and a fulfillment desk. Lite is invoicing only and is never locked.
+Paid [OrderBay](https://tillpress.com/orderbay/) adds Peppol sending through your own Recommand account, bulk and multi-order packing slips, delivery notes, labels, proforma, bulk print, barcodes/QR, branding, and a fulfillment desk. Lite's own features work without a license key or time limit.
 
 Author: [Tillpress](https://tillpress.com) (trade name of Alex Software Holdings LLC). Contact: info@tillpress.com.
 
 ## Install
 
-**Use the Release zip, not GitHub’s “Source code” download.** WordPress needs a folder named `orderbay-lite`.
+1. In wp-admin, open **Plugins → Add New** and search for **OrderBay Lite**. It is listed at [WordPress.org](https://wordpress.org/plugins/orderbay-lite/).
+2. Install and activate. WooCommerce must already be active.
+3. Open **WooCommerce → OrderBay Lite** and fill in your business details.
 
-1. Download `orderbay-lite-1.0.1.zip` from [Releases](https://github.com/TillPress/orderbay-lite/releases/latest).
-2. In wp-admin: **Plugins → Add New → Upload Plugin**.
-3. Activate. WooCommerce must already be active.
-4. Open **WooCommerce → OrderBay Lite** (settings) and fill business details.
+For a manual ZIP install, download the current plugin ZIP from WordPress.org or the installable asset under [Releases](https://github.com/TillPress/orderbay-lite/releases/latest), then use **Plugins → Add New → Upload Plugin**. For a repository checkout, use the folder name `orderbay-lite` under `wp-content/plugins/`.
 
 Requirements: WordPress 6.2+, PHP 7.4+, WooCommerce 7.0+.
 
-Not yet listed on wordpress.org. This GitHub Release is the installable zip.
+See [readme.txt](readme.txt) for the full feature list, external-service details and changelog.
 
 ## Setup
 
@@ -45,27 +45,29 @@ Save.
 
 ### 2. Print an invoice
 
-Open a WooCommerce order. Click **Invoice**. Use the browser **Print → Save as PDF**.
+Open a WooCommerce order. Click **Invoice** for the printable view, **Download PDF** for the server-generated invoice, or **Packing slip** for a price-free packing list.
 
-The first print (by staff or by the customer) assigns the next sequential number. Numbers are immutable after that. Two simultaneous prints cannot receive the same number.
+The first invoice print, PDF download or email attachment assigns the next sequential number. Numbers are immutable after that. An atomic counter allocates unique numbers across orders. Printing a packing slip does not assign an invoice number.
 
 ### 3. Customer download
 
-Logged-in customers get an **Invoice** button on **My Account → Orders** and on the order view. Only the order’s owner (or shop staff) can open it.
+Logged-in customers get invoice print and PDF download buttons on **My Account → Orders** and on the order view. Only the customer account that placed the order (or shop staff) can open them.
 
 ### 4. Credit notes
 
-Refund the order in WooCommerce as usual. Open the credit note from the order screen. 1.0.1 lists each refund line (reason and amount); 1.0.0 only showed the total.
+Refund the order in WooCommerce as usual, then open its credit note from the order screen. Refunded orders without a credit note show an **Issue credit note** button.
 
-### 5. E-invoice XML
+### 5. E-invoice files
 
-Order buttons: **E-invoice UBL** and **E-invoice CII (Factur-X)**. These are EN16931-baseline exports. Validate with an official EN16931/Peppol validator before production use.
+The order screen offers Factur-X / ZUGFeRD PDF, XRechnung XML, UBL 2.1 and CII exports. Factur-X / ZUGFeRD PDFs embed the invoice XML in a PDF/A-3 file using the bundled PDF engine; no separate `horstoeko/zugferd` installation is required.
 
-A Factur-X PDF button appears only if the host already has a PDF engine (Dompdf/TCPDF) **and** the `horstoeko/zugferd` library. Lite bundles neither.
+Fill in the seller details and the buyer information required for your chosen format, then validate one of your own invoices with an official EN16931/Peppol validator before relying on it. Lite exports files; it does not transmit them to the Peppol network.
 
-### 6. Optional PDF engine
+### 6. PDFs and email attachments
 
-Lite’s primary path is browser print. If Dompdf or TCPDF is already installed on the host, an optional Download PDF button can use it. Do not expect a bundled PDF library.
+Lite bundles Dompdf and generates PDFs on your own server. PDF generation requires the PHP `mbstring` and `dom` extensions. The browser print view is also available.
+
+Under **WooCommerce → OrderBay Lite → PDF invoices in emails**, choose which emails carry a PDF. New installations enable On-hold order, Completed order and Customer invoice / Order details by default. Processing order, Refunded order and the admin New order email can also be selected. A Refunded order email attaches the credit note PDF only when a credit note has already been issued.
 
 ## Screenshots
 
@@ -81,27 +83,29 @@ Lite’s primary path is browser print. If Dompdf or TCPDF is already installed 
 
 ### Is there a license key or trial?
 
-No. Every Lite feature works without a key, trial, or phone-home.
+No. Lite features do not require a license key or a trial.
 
 ### How do invoice numbers work?
 
-Assigned on first print. Atomic counter in the database. Configurable prefix, tokens (`{PREFIX} {YYYY} {MM} {SEQ:5}`), optional yearly/monthly reset.
+Assigned on the first invoice print, PDF download or email attachment, using an atomic counter in the database. Configurable prefix, tokens (`{PREFIX} {YYYY} {MM} {SEQ:5}`), optional yearly/monthly reset.
 
 ### Does it generate PDFs?
 
-Browser Print → Save as PDF is the supported path. No PDF library is bundled.
+Yes. Dompdf is bundled for PDF downloads and email attachments; the host needs PHP `mbstring` and `dom`. Browser Print → Save as PDF is also available.
 
 ### What if I also install paid OrderBay?
 
-Lite steps aside so you do not get duplicate buttons or a second number sequence. You can deactivate Lite.
+Lite steps aside while the paid OrderBay plugin is activated, even if its Pro entitlement has ended. There is no automatic switch to Lite on expiry. To use Lite's features instead, deactivate the paid plugin and activate Lite. Both plugins share invoice and credit-note numbering.
 
 ### Can I install from “Code → Download ZIP”?
 
-No. Use the **Release** asset. GitHub’s source zip has the wrong folder name.
+Use the WordPress.org ZIP or an installable **Release** asset for the simplest upload. If using GitHub's source archive, extract it, rename the plugin folder to `orderbay-lite`, and re-zip that folder or copy it into `wp-content/plugins/`.
 
 ### Where do I get help?
 
-Email **info@tillpress.com**. Paid documents product: [tillpress.com/orderbay](https://tillpress.com/orderbay/).
+Open **WooCommerce → OrderBay Lite help**, use the [WordPress.org support forum](https://wordpress.org/support/plugin/orderbay-lite/), or email **info@tillpress.com**.
+
+The optional support form contacts Tillpress only after you tick the consent box and press **Send ticket**. It sends your name, reply address, topic, subject, message and site URL, plus a system report if selected. The generated report lists versions, theme and active plugins without credentials or customer/order data. See [readme.txt](readme.txt) → External services for the endpoint and privacy policy.
 
 ## License
 
