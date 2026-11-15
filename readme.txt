@@ -1,19 +1,38 @@
-=== OrderBay Lite ===
+=== OrderBay Lite – PDF Invoices, Packing Slips, Credit Notes & E-Invoices for WooCommerce ===
 Contributors: alextechgamer
-Tags: woocommerce, invoice, xrechnung, zugferd, e-invoice
+Tags: pdf invoices, packing slips, woocommerce invoice, xrechnung, zugferd
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
 
-Free WooCommerce PDF invoices, sequential numbering, credit notes, packing slips, and Factur-X / ZUGFeRD, XRechnung and UBL e-invoices.
+Create and email WooCommerce PDF invoices, packing slips and credit notes, plus Factur-X, ZUGFeRD, XRechnung and UBL e-invoices. Free forever.
 
 == Description ==
 
-OrderBay Lite adds the invoicing tools a WooCommerce store legally needs — free forever, no license key, no account, no phone-home.
+OrderBay Lite is a free WooCommerce invoice plugin. It creates a PDF invoice for every order, attaches it to the order emails you choose, and prints packing slips and credit notes from the order screen. It also makes the e-invoice files EU rules now ask for: Factur-X / ZUGFeRD, XRechnung 3.0 and UBL (Peppol BIS 3.0). Everything is generated on your own server, with no license key, no account and no phone-home.
+
+[Live demo](https://demo.tillpress.com/demo/orderbay/) | [Documentation](https://tillpress.com/docs/orderbay/) | [Support](https://tillpress.com/support/)
+
+= Use it to =
+
+* Automatically attach a PDF invoice to the Completed, Processing or Customer invoice email
+* Give every invoice a sequential number, with your own prefix and yearly reset
+* Print packing slips without prices for the warehouse
+* Issue a numbered credit note when you refund an order (free, not an add-on)
+* Send German public-sector buyers an XRechnung, and B2B buyers a Factur-X / ZUGFeRD PDF
+* Let customers download their own invoice from My Account
+
+= Who it is for =
+
+* WooCommerce stores that need proper invoices without a monthly fee
+* EU stores getting ready for e-invoicing (Germany, France, Belgium and others)
+* Stores that sell to German public bodies (XRechnung)
+
+= Features =
 
 * PDF invoice for every order, made on your own server: a Download PDF button on the order screen, the orders list, and the customer's My Account, plus a printable view (browser Print → Save as PDF)
 * PDF invoice attached to WooCommerce emails: On-hold order, Completed order and Customer invoice by default on new installations; Processing order, Refunded order (credit note PDF), and the admin New order email can be ticked too
@@ -59,6 +78,15 @@ OrderBay Lite has no license check, no telemetry, no account, and makes no outbo
 5. Choose which WooCommerce emails carry the invoice PDF under **PDF invoices in emails** (On-hold order, Completed order and Customer invoice are ticked by default on new installations)
 
 == Frequently Asked Questions ==
+
+= Does it create and email PDF invoices automatically? =
+Yes. Every order gets an invoice number and a PDF you can download from the order screen, the orders list and My Account. Tick which emails carry it: On-hold, Processing, Completed, Customer invoice, and Refunded (credit note).
+
+= Are credit notes free? =
+Yes. Refunded orders get their own credit note number and a printable credit note, and the Refunded order email can carry it as a PDF.
+
+= Can it make my invoices ready for EU e-invoicing rules? =
+It creates the file formats the rules use: Factur-X / ZUGFeRD (France, Germany), XRechnung 3.0 (German public sector) and UBL / Peppol BIS 3.0. Sample invoices pass the official KoSIT and Mustang validators. It does not send invoices over Peppol, and it is not tax advice: confirm the rules for your country with your accountant.
 
 = Is there a license key or trial? =
 No. Every feature listed above works without a key, trial, or phone-home to the author.
@@ -113,6 +141,9 @@ Peppol sending through your own Recommand account, delivery notes, shipping labe
 
 
 
+
+= 1.6.2 =
+* Docs: clearer plugin name, short description and overview on WordPress.org (what it does, who it is for, demo and docs links), plus FAQ entries on automatic PDF invoices, free credit notes and EU e-invoicing. No code changes.
 = 1.6.1 =
 * Refreshed admin look, shared across Tillpress plugins: rounded cards, pill tabs and buttons, settings forms and tables as cards. Only the plugin's own screens change; no settings or data change.
 = 1.6.0 =
