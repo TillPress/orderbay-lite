@@ -100,6 +100,12 @@ Yes. Logged-in customers get "Invoice" and "Invoice PDF" buttons on My Account �
 = What e-invoice formats are supported? =
 Factur-X / ZUGFeRD PDF (EN 16931 profile, or the XRechnung profile), XRechnung 3.0 XML, UBL 2.1 (Peppol BIS Billing 3.0) and UN/CEFACT CII. The PDF is a PDF/A-3b file made by the bundled PDF engine, nothing extra to install. Export only: OrderBay Lite does not send anything to the Peppol network. Check one of your own orders through an official validator before relying on it.
 
+= Does it help with the German E-Rechnung rules? =
+It makes the files: ZUGFeRD (EN 16931 profile) PDFs for business buyers and XRechnung 3.0 for public buyers, with optional VAT ID and Leitweg-ID fields at checkout. German businesses must be able to receive e-invoices since 2025 and must issue them in B2B from 2027 or 2028, depending on turnover. Confirm your own obligations with your tax adviser.
+
+= Does it work for the French e-invoicing reform (facture électronique)? =
+It makes Factur-X (EN 16931) files you can upload to the approved platform (plateforme agréée) or accounting software you choose; it does not send them to a platform itself. The reform also asks for the seller's and buyer's SIREN in the invoice, which OrderBay Lite does not add yet, so check with your platform before relying on it for the reform.
+
 = Does it generate PDFs? =
 Yes. OrderBay Lite bundles the Dompdf PDF engine, so the Download PDF buttons and email attachments work on any host with the PHP mbstring and dom extensions (standard on almost every host). Nothing else needs installing, and the PDF is made on your own server; nothing is sent to an outside service. The browser Print → Save as PDF view is still there.
 
