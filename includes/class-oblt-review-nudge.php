@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Asks for a wordpress.org review once the store has really used Lite.
  *
- * Shown to administrators only when at least 10 real (non-demo) orders have an
- * OrderBay Lite invoice number and 14 days have passed since install. Every
+ * Shown to administrators only when at least 3 real (non-demo) orders have an
+ * OrderBay Lite invoice number and 7 days have passed since install. Every
  * merchant sees the same choices (review, get help, later, dismiss): there is
  * no rating question and no routing of unhappy users away from the review
  * page, which wordpress.org forbids. "Later" can be used once and hides the
@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class OBLT_Review_Nudge {
 
-	const MIN_INVOICES = 10;
-	const MIN_DAYS     = 14;
+	const MIN_INVOICES = 3;
+	const MIN_DAYS     = 7;
 	const SNOOZE_DAYS  = 30;
 
 	const OPTION_INSTALLED_AT = 'oblt_installed_at';
@@ -59,6 +59,8 @@ class OBLT_Review_Nudge {
 		self::maybe_store_install_time();
 		add_action( 'admin_init', array( $this, 'maybe_handle_action' ) );
 		add_action( 'admin_notices', array( $this, 'render_notice' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'row_meta' ), 10, 2 );
+		add_filter( 'admin_footer_text', array( $this, 'footer_text' ) );
 	}
 
 	/**
@@ -202,5 +204,38 @@ class OBLT_Review_Nudge {
 		}
 		echo '<a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Dismiss', 'orderbay-lite' ) . '</a>';
 		echo '</p></div>';
+	}
+
+	/**
+	 * Add a plain "Leave a review" link under the plugin on the Plugins screen.
+	 * The same link for everyone; it never asks for a rating first.
+	 *
+	 * @param array  $links Row meta links.
+	 * @param string $file  Plugin basename.
+	 * @return array
+	 */
+	public function row_meta( $links, $file ) {
+		if ( OBLT_PLUGIN_BASENAME === $file ) {
+			$links[] = '<a href="' . esc_url( self::REVIEW_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Leave a review', 'orderbay-lite' ) . '</a>';
+		}
+		return $links;
+	}
+
+	/**
+	 * One quiet line in the admin footer of OrderBay Lite's own screens only.
+	 *
+	 * @param string $text Footer text.
+	 * @return string
+	 */
+	public function footer_text( $text ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->id, array( 'woocommerce_page_orderbay-lite', 'woocommerce_page_oblt-help' ), true ) ) {
+			return $text;
+		}
+		return sprintf(
+			/* translators: %s: link to the WordPress.org review form */
+			esc_html__( 'Finding OrderBay Lite useful? A %s on WordPress.org helps other store owners find it.', 'orderbay-lite' ),
+			'<a href="' . esc_url( self::REVIEW_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'short review', 'orderbay-lite' ) . '</a>'
+		);
 	}
 }

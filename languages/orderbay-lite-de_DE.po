@@ -1753,8 +1753,31 @@ msgstr "Rechnungskorrektur als PDF herunterladen"
 msgid "This order has no credit note."
 msgstr "Zu dieser Bestellung gibt es keine Rechnungskorrektur."
 
-msgid "Your credit note could not be prepared. Please try again or contact the store."
-msgstr "Ihre Rechnungskorrektur konnte nicht erstellt werden. Bitte versuchen Sie es erneut oder wenden Sie sich an den Shop."
+msgid ""
+"Your credit note could not be prepared. Please try again or contact the "
+"store."
+msgstr ""
+"Ihre Rechnungskorrektur konnte nicht erstellt werden. Bitte versuchen Sie es"
+" erneut oder wenden Sie sich an den Shop."
 
-msgid "Your credit note PDF could not be prepared. Please use Print credit note instead, or contact the store."
-msgstr "Das PDF Ihrer Rechnungskorrektur konnte nicht erstellt werden. Bitte nutzen Sie stattdessen „Rechnungskorrektur drucken“ oder wenden Sie sich an den Shop."
+msgid ""
+"Your credit note PDF could not be prepared. Please use Print credit note "
+"instead, or contact the store."
+msgstr ""
+"Das PDF Ihrer Rechnungskorrektur konnte nicht erstellt werden. Bitte nutzen "
+"Sie stattdessen „Rechnungskorrektur drucken“ oder wenden Sie sich an den "
+"Shop."
+
+#. translators: %s: link to the WordPress.org review form
+#: includes/class-oblt-review-nudge.php
+#, php-format
+msgid ""
+"Finding OrderBay Lite useful? A %s on WordPress.org helps other store owners"
+" find it."
+msgstr ""
+"Ist OrderBay Lite für Sie nützlich? Eine %s auf WordPress.org hilft anderen "
+"Shopbetreibern, es zu finden."
+
+#: includes/class-oblt-review-nudge.php
+msgid "short review"
+msgstr "kurze Bewertung"
