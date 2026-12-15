@@ -4,7 +4,7 @@ Tags: pdf invoices, packing slips, woocommerce invoice, xrechnung, zugferd
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
@@ -148,6 +148,10 @@ Peppol sending through your own Recommand account, delivery notes, shipping labe
 
 
 
+
+
+= 1.6.4 =
+* Change: the 20% offer card now has a "Buy a yearly license with 20% off" button that opens checkout with code LITE20 already applied. Typing the code into the checkout's own code box could be refused.
 
 = 1.6.3 =
 * Change: the one-time request for a WordPress.org review now appears after 3 real invoices and 7 days instead of 10 invoices and 14 days. Same buttons for everyone (Leave a review, Get help, Maybe later once, Dismiss for good); demo orders are not counted and nothing is sent anywhere.
